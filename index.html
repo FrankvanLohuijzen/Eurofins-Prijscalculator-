@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eurofins Agro – Prijscalculator</title>
+
+<style>
+:root{
+  --blauw:#003a8f;
+  --oranje:#f39200;
+  --licht:#f4f6f8;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:var(--licht);
+  padding:15px;
+}
+.card{
+  max-width:560px;
+  margin:auto;
+  background:#fff;
+  padding:16px;
+  border-radius:10px;
+}
+h1{
+  font-size:18px;
+  color:var(--blauw);
+  margin-bottom:12px;
+}
+
+/* TABS */
+.tabs{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.tab{
+  padding:6px 10px;
+  border-radius:6px;
+  background:#e0e6f2;
+  color:var(--blauw);
+  font-size:13px;
+  cursor:pointer;
+}
+.tab.active{
+  background:var(--blauw);
+  color:#fff;
+}
+.tab.active::after{
+  content:"";
+  display:block;
+  height:3px;
+  background:var(--oranje);
+  border-radius:2px;
+  margin-top:3px;
+}
+
+/* FORM */
+label{
+  display:block;
+  margin-top:12px;
+  font-weight:bold;
+}
+select,input{
+  width:100%;
+  padding:8px;
+  margin-top:4px;
+}
+.module{display:none}
+.module.active{display:block}
+
+/* TOTAAL */
+.total{
+  margin-top:18px;
+  padding:14px;
+  background:#eef3ff;
+  font-size:20px;
+  font-weight:bold;
+  text-align:center;
+  border-radius:8px;
+}
+
+/* ACTIES */
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+button{
+  flex:1;
+  padding:10px;
+  font-size:14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+.print{
+  background:var(--oranje);
+  color:#fff;
+}
+.reset{
+  background:#ccc;
+}
+
+/* INFO */
+.small{
+  font-size:12px;
+  color:#666;
+  margin-top:6px;
+}
+
+/* PRINT / PDF */
+@media print{
+  body{background:#fff;padding:0}
+  .tabs,.actions{display:none}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<h1>Eurofins Agro – Prijscalculator</h1>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" data-m="bemesting">Bemesting</div>
+  <div class="tab" data-m="voederwaarde">Voederwaarde</div>
+  <div class="tab" data-m="aaltjes">Aaltjes</div>
+  <div class="tab" data-m="bodem">Bodem</div>
+  <div class="tab" data-m="mest">Mest / AP06</div>
+</div>
+
+<!-- BEMESTING -->
+<div id="bemesting" class="module active">
+  <label>Hectares</label>
+  <input type="number" id="bem_ha" value="1" step="0.1">
+  <label>Percelgrootte</label>
+  <select id="bem_prijs">
+    <option value="22.55">< 1 ha</option>
+    <option value="27.15">1–3 ha</option>
+    <option value="34.00">3–5 ha</option>
+    <option value="48.05">> 5 ha</option>
+  </select>
+  <label>GPS</label>
+  <select id="bem_gps">
+    <option value="0">Nee</option>
+    <option value="10.20">Ja</option>
+  </select>
+  <label>Orderkosten</label>
+  <select id="bem_order">
+    <option value="38.70">Ja</option>
+    <option value="0">Nee</option>
+  </select>
+</div>
+
+<!-- VOEDERWAARDE -->
+<div id="voederwaarde" class="module">
+  <label>Analysepakket</label>
+  <select id="vw_pakket">
+    <option value="85">Basis</option>
+    <option value="80">Beperkt</option>
+    <option value="154">Compleet</option>
+  </select>
+  <label>Aantal monsters</label>
+  <input type="number" id="vw_aantal" value="1">
+  <label>Monstername</label>
+  <select id="vw_monster">
+    <option value="0">Nee</option>
+    <option value="9.80">Ja</option>
+  </select>
+  <label>Orderkosten</label>
+  <select id="vw_order">
+    <option value="0">Nee</option>
+    <option value="38.70">Ja</option>
+  </select>
+</div>
+
+<!-- AALTJES -->
+<div id="aaltjes" class="module">
+  <label>Type onderzoek</label>
+  <select id="aal_type">
+    <option value="105">AaltjesCheck</option>
+    <option value="145">DNA</option>
+    <option value="165">DNA + microscopie</option>
+  </select>
+  <label>Hectares</label>
+  <input type="number" id="aal_ha" value="1" step="0.1">
+  <label>Orderkosten</label>
+  <select id="aal_order">
+    <option value="38.70">Ja</option>
+    <option value="0">Nee</option>
+  </select>
+</div>
+
+<!-- BODEM -->
+<div id="bodem" class="module">
+  <label>Pakket</label>
+  <select id="bod_pakket">
+    <option value="51.55">BodemCheck</option>
+    <option value="84.80">BMW Basis</option>
+    <option value="104.80">BMW Compleet</option>
+  </select>
+  <label>Percelen</label>
+  <input type="number" id="bod_percelen" value="1">
+  <label>GPS</label>
+  <select id="bod_gps">
+    <option value="0">Nee</option>
+    <option value="10.20">Ja</option>
+  </select>
+  <label>Orderkosten</label>
+  <select id="bod_order">
+    <option value="38.70">Ja</option>
+    <option value="0">Nee</option>
+  </select>
+</div>
+
+<!-- MEST -->
+<div id="mest" class="module">
+  <label>Type mest</label>
+  <select id="mest_type">
+    <option value="32">Drijfmest</option>
+    <option value="42">Vaste mest</option>
+  </select>
+  <label>Vrachten</label>
+  <input type="number" id="mest_vrachten" value="1">
+  <label>AP06</label>
+  <select id="mest_ap06">
+    <option value="0">Nee</option>
+    <option value="45">Ja</option>
+  </select>
+</div>
+
+<div class="total" id="result">Totaal: € 0,00</div>
+
+<div class="actions">
+  <button class="print" onclick="window.print()">Download PDF</button>
+  <button class="reset" onclick="location.reload()">Reset</button>
+</div>
+
+<div class="small">Indicatieve prijs excl. btw. Definitieve prijs volgt uit orderbevestiging.</div>
+
+</div>
+
+<script>
+const tabs=document.querySelectorAll(".tab");
+const modules=document.querySelectorAll(".module");
+
+tabs.forEach(tab=>{
+  tab.onclick=()=>{
+    tabs.forEach(t=>t.classList.remove("active"));
+    modules.forEach(m=>m.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById(tab.dataset.m).classList.add("active");
+    calc();
+  }
+});
+
+document.querySelectorAll("input,select").forEach(e=>e.onchange=calc);
+
+function calc(){
+  let t=0;
+  if(bemesting.classList.contains("active"))
+    t=(+bem_prijs.value+ +bem_gps.value)*+bem_ha.value + +bem_order.value;
+  if(voederwaarde.classList.contains("active"))
+    t=(+vw_pakket.value*+vw_aantal.value)+(+vw_monster.value*+vw_aantal.value)+ +vw_order.value;
+  if(aaltjes.classList.contains("active"))
+    t=(+aal_type.value*+aal_ha.value)+ +aal_order.value;
+  if(bodem.classList.contains("active"))
+    t=(+bod_pakket.value+ +bod_gps.value)*+bod_percelen.value+ +bod_order.value;
+  if(mest.classList.contains("active"))
+    t=(+mest_type.value*+mest_vrachten.value)+(+mest_ap06.value*+mest_vrachten.value);
+
+  result.innerText="Totaal: € "+t.toFixed(2).replace(".",",");
+}
+calc();
+</script>
+
+</body>
+</html>
